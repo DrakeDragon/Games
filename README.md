@@ -1,16 +1,7 @@
-# The Storybook Arcade — DrakeDragon Games
+# Storybook Arcade — Volume II
 
-A mobile-first fairytale/Wonderland-inspired game library featuring **18 games**, unique AI-generated illustrated thumbnails, live game links, search, category filters and a Surprise Me feature.
+34 game listings: all 18 original titles plus 16 new titles.
 
-## Deploy on GitHub Pages
+Deploy by extracting this ZIP and uploading its contents (not the enclosing folder) into the existing GitHub Pages publishing directory. Keep index.html, style.css, app.js, assets, guides and .nojekyll together. No build step or external dependencies. Existing game repositories are not modified.
 
-1. Create a new GitHub repository (for example, `StorybookArcade`).
-2. Upload **the contents of this folder**, so `index.html` and `assets/` are at the repository root. Do not upload the parent folder as an extra nested directory.
-3. Go to **Settings → Pages** and choose **Deploy from a branch**, your main branch, and **/(root)**. Save.
-4. Open `https://YOURUSERNAME.github.io/StorybookArcade/` after GitHub Pages publishes.
-
-All eighteen game links are included in the page. Generated artwork is stored locally under `assets/`, so the image gallery does not depend on external image hosts. Google Fonts are optional: system serif/sans-serif fallbacks work without them.
-
-## Customize
-
-Edit the `games` JavaScript array at the end of `index.html` to change titles, copy, categories, and URLs. Replace any `assets/<slug>.webp` image to change its thumbnail.
+The 16 new game links come from the supplied README files. The 18 original links are preserved exactly. Full original descriptions for new titles are included in guides/. Covers are promotional artwork, not screenshots. The last six covers were cropped from generated composite artwork. Favorites are stored locally in the browser.
