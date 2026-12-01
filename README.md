@@ -24,3 +24,6 @@ Updated GitHub Pages release for **The Storybook Arcade**.
 Replace the existing contents of your GitHub Pages arcade repository with the files in this ZIP.
 
 No changes are required to the individual game repositories.
+
+## Image display repair
+All 38 images were decoded and checked. Cards and carousel now use contain rather than cover, and the carousel text is below the artwork. CSS and JavaScript are embedded in index.html to avoid stale external files.
