@@ -1,10 +1,26 @@
-# Storybook Arcade — Volume II
+# The Storybook Arcade — Rotating Showcase Edition
 
-34 game listings: all 18 original titles plus 16 new titles.
+Updated GitHub Pages release for **The Storybook Arcade**.
 
-Deploy by extracting this ZIP and uploading its contents (not the enclosing folder) into the existing GitHub Pages publishing directory. Keep index.html, style.css, app.js, assets, guides and .nojekyll together. No build step or external dependencies. Existing game repositories are not modified.
+## Included in this release
 
-The 16 new game links come from the supplied README files. The 18 original links are preserved exactly. Full original descriptions for new titles are included in guides/. Covers are promotional artwork, not screenshots. The last six covers were cropped from generated composite artwork. Favorites are stored locally in the browser.
+- All previous arcade listings preserved.
+- **4 new games added:** Tiny Tribes, Cube Crumble, Stratavia, and INK WARD.
+- New promotional artwork for those 4 games.
+- Rotating hero carousel at the top so featured games are no longer static.
+- Randomized default library order on every page visit.
+- Search, filtering, sorting and favorites retained.
+- New visual refresh with a brighter arcade-forward presentation.
+- Full guide links included for the 20 guide-backed titles.
 
-## Neon Arcade Edition
-Replaces the storybook-first presentation with a responsive modern arcade visual identity, illustrated game-select marquee, spotlight shelf, genre-colored game cards and preserved search, favorites, sorting and game guides. All game URLs and existing favorite storage keys remain unchanged.
+## Total library size
+
+- **38 games total**
+- **20 guide-backed / expanded titles**
+- **4 latest drops**
+
+## Upload instructions
+
+Replace the existing contents of your GitHub Pages arcade repository with the files in this ZIP.
+
+No changes are required to the individual game repositories.
