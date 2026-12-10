@@ -416,7 +416,7 @@ const GAMES = [
     "link": "https://drakedragon.github.io/TinyTribes/",
     "guide": "guides/tiny-tribes.md",
     "isNew": true,
-    "isLatest": true,
+    "isLatest": false,
     "order": 35
   },
   {
@@ -428,7 +428,7 @@ const GAMES = [
     "link": "https://drakedragon.github.io/CubeCrumble/",
     "guide": "guides/cube-crumble.md",
     "isNew": true,
-    "isLatest": true,
+    "isLatest": false,
     "order": 36
   },
   {
@@ -440,7 +440,7 @@ const GAMES = [
     "link": "https://drakedragon.github.io/Stratavia/",
     "guide": "guides/stratavia.md",
     "isNew": true,
-    "isLatest": true,
+    "isLatest": false,
     "order": 37
   },
   {
@@ -452,8 +452,92 @@ const GAMES = [
     "link": "https://drakedragon.github.io/InkWard/",
     "guide": "guides/ink-ward.md",
     "isNew": true,
-    "isLatest": true,
+    "isLatest": false,
     "order": 38
+  },
+  {
+    "id": "hollow-hour",
+    "title": "Hollow Hour",
+    "category": "Arcade",
+    "description": "Survive a small-town zombie apocalypse with 20 city stages, 40 bosses, 10 guns, six operators and endless wave survival.",
+    "image": "assets/hollow-hour.webp",
+    "link": "https://drakedragon.github.io/HollowHour/",
+    "guide": "guides/hollow-hour.md",
+    "isNew": true,
+    "isLatest": true,
+    "order": 39
+  },
+  {
+    "id": "echoes-of-the-void",
+    "title": "Echoes of the Void",
+    "category": "Strategy & Idle",
+    "description": "Fight through the wreckage of dead worlds in an idle LitRPG with 67 classes, automatic combat, evolution and rebirth.",
+    "image": "assets/echoes-of-the-void.webp",
+    "link": "https://drakedragon.github.io/EchoesOfTheVoid/",
+    "guide": "guides/echoes-of-the-void.md",
+    "isNew": true,
+    "isLatest": true,
+    "order": 40
+  },
+  {
+    "id": "umbral-eras",
+    "title": "Umbral Eras",
+    "category": "Strategy & Idle",
+    "description": "Lead five heroes through 20 historical ages and 1,000 levels in a silhouette idle RPG with gear, automatic battles and time-rewinding prestige.",
+    "image": "assets/umbral-eras.webp",
+    "link": "https://drakedragon.github.io/UmbralEras/",
+    "guide": "guides/umbral-eras.md",
+    "isNew": true,
+    "isLatest": true,
+    "order": 41
+  },
+  {
+    "id": "peel-and-place",
+    "title": "Peel & Place: The Giant Sticker Book",
+    "category": "Puzzle",
+    "description": "Match numbered stickers to their outlines across eight worlds, 64 sticker books, 1,800 designs and giant 1,000-sticker pages.",
+    "image": "assets/peel-and-place.webp",
+    "link": "https://drakedragon.github.io/PeelAndPlace/",
+    "guide": "guides/peel-and-place.md",
+    "isNew": true,
+    "isLatest": true,
+    "order": 42
+  },
+  {
+    "id": "underneath",
+    "title": "Underneath",
+    "category": "Arcade",
+    "description": "Control a hungry hole creature, swallow the world, battle 60 bosses and use your loot to build a 30-building underground city.",
+    "image": "assets/underneath.webp",
+    "link": "https://drakedragon.github.io/Underneath/",
+    "guide": "guides/underneath.md",
+    "isNew": true,
+    "isLatest": true,
+    "order": 43
+  },
+  {
+    "id": "jingles-reindeer-rescue",
+    "title": "Jingle’s Reindeer Rescue",
+    "category": "Adventure",
+    "description": "Help Jingle the elf rescue 24 reindeer across 24 festive worlds. Unlock new powers, revisit secrets and save Christmas.",
+    "image": "assets/jingles-reindeer-rescue.webp",
+    "link": "https://drakedragon.github.io/Jingles/",
+    "guide": "guides/jingles-reindeer-rescue.md",
+    "isNew": true,
+    "isLatest": true,
+    "order": 44
+  },
+  {
+    "id": "scorchfall",
+    "title": "Scorchfall",
+    "category": "Strategy & Idle",
+    "description": "Command a tank on destructible terrain, aim against the wind and upgrade weapons, armor and tanks in a landscape artillery game.",
+    "image": "assets/scorchfall.webp",
+    "link": "https://drakedragon.github.io/ScorchFall/",
+    "guide": "guides/scorchfall.md",
+    "isNew": true,
+    "isLatest": true,
+    "order": 45
   }
 ];
 
@@ -473,6 +557,15 @@ const GAMES = [
   const shuffleNowBtn = document.getElementById('shuffleNow');
   const reshuffleBtn = document.getElementById('reshuffle');
 
+  const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
+  const motionToggle = document.getElementById('motionToggle');
+  const themeToggle = document.getElementById('themeToggle');
+  let theme = 'christmas', motion = !motionMedia.matches;
+  try { theme = localStorage.getItem('storybook-theme-v1') === 'classic' ? 'classic' : 'christmas'; const stored = localStorage.getItem('storybook-motion-v1'); if(stored !== null) motion = stored === 'on'; } catch {}
+  if(motionMedia.matches) motion = false;
+  function applyPreferences(){ root.dataset.theme = theme; root.dataset.motion = motion ? 'on' : 'off'; motionToggle.textContent = motion ? '❄ Effects on' : '❄ Effects off'; motionToggle.setAttribute('aria-pressed',String(motion)); themeToggle.textContent = theme === 'christmas' ? 'Classic look' : 'Christmas look'; themeToggle.setAttribute('aria-pressed',String(theme === 'christmas')); }
+  applyPreferences();
   const favoriteKey = 'storybook-favorites-v4';
   let favorites = new Set();
   try { favorites = new Set(JSON.parse(localStorage.getItem(favoriteKey) || '[]')); } catch {}
@@ -487,11 +580,20 @@ const GAMES = [
     interval: null,
   };
 
-  const categories = ['All', 'Latest', 'New', 'Favorites', ...Array.from(new Set(GAMES.map(g => g.category)))];
+  const holidayIds = new Set(['holiday-arcade','jingles-reindeer-rescue','frostline']);
+  const categories = ['All', 'Christmas & Winter', 'Latest', 'New', 'Favorites', ...Array.from(new Set(GAMES.map(g => g.category)))];
   renderFilters();
   renderCarousel();
   startCarousel();
   refresh();
+  motionToggle.addEventListener('click',()=>{ motion = !motion; try{localStorage.setItem('storybook-motion-v1',motion?'on':'off')}catch{} applyPreferences();startCarousel(); });
+  themeToggle.addEventListener('click',()=>{ theme = theme === 'christmas' ? 'classic' : 'christmas'; try{localStorage.setItem('storybook-theme-v1',theme)}catch{} applyPreferences(); });
+  motionMedia.addEventListener('change',e=>{if(e.matches){motion=false;applyPreferences();pauseCarousel();}});
+  document.addEventListener('visibilitychange',()=>document.hidden?pauseCarousel():startCarousel());
+  carousel.addEventListener('focusin',pauseCarousel);
+  carousel.addEventListener('focusout',()=>setTimeout(startCarousel,0));
+  document.getElementById('christmasFilter').addEventListener('click',()=>{state.filter='Christmas & Winter';state.query='';search.value='';renderFilters();refresh();});
+  document.getElementById('latestFilter').addEventListener('click',()=>{state.filter='Latest';state.query='';search.value='';renderFilters();refresh();});
 
   search.addEventListener('input', () => { state.query = search.value.trim().toLowerCase(); refresh(); });
   sort.addEventListener('change', () => { state.sort = sort.value; refresh(); });
@@ -527,6 +629,7 @@ const GAMES = [
       btn.type = 'button';
       btn.textContent = filter;
       btn.dataset.filter = filter;
+      btn.setAttribute('aria-pressed', String(filter === state.filter));
       btn.addEventListener('click', () => {
         state.filter = filter;
         renderFilters();
@@ -543,6 +646,7 @@ const GAMES = [
       const matchesQuery = !q || haystack.includes(q);
       const isFav = favorites.has(game.id);
       const matchesFilter = state.filter === 'All'
+        || (state.filter === 'Christmas & Winter' && holidayIds.has(game.id))
         || (state.filter === 'Latest' && game.isLatest)
         || (state.filter === 'New' && game.isNew)
         || (state.filter === 'Favorites' && isFav)
@@ -572,6 +676,8 @@ const GAMES = [
     });
     return list;
   }
+
+  document.addEventListener('error',event=>{const img=event.target;if(img instanceof HTMLImageElement && !img.dataset.failed){img.dataset.failed='true';img.classList.add('art-unavailable');}},true);
 
   function refresh() {
     const games = getFilteredGames();
@@ -662,7 +768,8 @@ const GAMES = [
 
   function startCarousel() {
     pauseCarousel();
-    state.interval = window.setInterval(() => goToSlide(state.slideIndex + 1), 5500);
+    if (!motion || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+    state.interval = window.setInterval(() => goToSlide(state.slideIndex + 1), 7000);
   }
 
   function pauseCarousel() {
@@ -673,7 +780,7 @@ const GAMES = [
   function sampleGames(limit) {
     const latest = shuffle(GAMES.filter(g => g.isLatest));
     const others = shuffle(GAMES.filter(g => !g.isLatest));
-    return [...latest, ...others].slice(0, Math.min(limit, GAMES.length));
+    return shuffle([...latest.slice(0,5), ...others.slice(0,Math.max(0,limit-5))]).slice(0,limit);
   }
 
   function shuffle(arr) {
